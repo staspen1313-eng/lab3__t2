@@ -13,7 +13,7 @@
       <h1 class="mt-2 text-4xl font-black">Моя кухня</h1>
     </div>
     <div class="tabs tabs-boxed mb-6 w-fit bg-base-200">
-      <RouterLink to="/kitchen" class="tab" exact-active-class="tab-active">Обзор</RouterLink>
+      <RouterLink to="/kitchen" class="tab" exact-active-class="tab-active">Огляд</RouterLink>
       <RouterLink to="/kitchen/add-recipe" class="tab" active-class="tab-active">
         Додати рецепт
       </RouterLink>

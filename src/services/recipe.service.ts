@@ -12,18 +12,15 @@ const apiClient = axios.create({
 const userRecipesKey = 'recipe-platform:user-recipes'
 
 function isRecipe(value: unknown): value is Recipe {
-  if (typeof value !== 'object' || value === null) return false
+  if (!value || typeof value !== 'object') return false
 
-  const recipe = value as Partial<Recipe>
-
-  return (
-    typeof recipe.id === 'string' &&
-    typeof recipe.slug === 'string' &&
-    typeof recipe.title === 'string' &&
-    Array.isArray(recipe.ingredients) &&
-    Array.isArray(recipe.steps) &&
-    recipe.createdByUser === true
-  )
+  const recipe = value as Record<string, unknown>
+  return typeof recipe.id === 'string'
+    && typeof recipe.slug === 'string'
+    && typeof recipe.title === 'string'
+    && Array.isArray(recipe.ingredients)
+    && Array.isArray(recipe.steps)
+    && recipe.createdByUser === true
 }
 
 export const recipeService = {
