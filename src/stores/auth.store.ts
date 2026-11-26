@@ -11,7 +11,7 @@ export const useAuthStore = defineStore('auth', () => {
     const normalizedName = name.trim()
 
     if (!normalizedName) {
-      throw new Error('Введите имя, чтобы продолжить.')
+      throw new Error("Введіть ім'я, щоб продовжити.")
     }
 
     localStorage.setItem(userNameKey, normalizedName)

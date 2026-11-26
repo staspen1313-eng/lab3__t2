@@ -18,7 +18,7 @@ onMounted(() => {
     </main>
     <footer class="border-t border-base-300/70 bg-base-100/60">
       <div class="mx-auto max-w-7xl px-4 py-6 text-sm text-base-content/60 sm:px-6 lg:px-8">
-        Тёплая кухня · рецепты, которыми хочется делиться
+        Тепла кухня · рецепти, якими хочеться ділитися
       </div>
     </footer>
   </div>

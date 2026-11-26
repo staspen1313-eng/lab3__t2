@@ -10,42 +10,27 @@ export const useRecipeStore = defineStore('recipes', () => {
   const errorMessage = ref('')
   const userRecipes = computed(() => recipes.value.filter((recipe) => recipe.createdByUser))
 
-  let loadPromise: Promise<void> | null = null
-
   async function loadRecipes(): Promise<void> {
-    if (isLoaded.value) {
-      return
-    }
-
-    if (loadPromise) {
-      return loadPromise
-    }
+    if (isLoaded.value || isLoading.value) return
 
     isLoading.value = true
     errorMessage.value = ''
-    loadPromise = (async () => {
-      try {
-        const [publicRecipes, savedRecipes] = await Promise.all([
-          recipeService.getRecipes(),
-          Promise.resolve(recipeService.getUserRecipes()),
-        ])
-        recipes.value = [...publicRecipes, ...savedRecipes]
-        isLoaded.value = true
-      } catch (error) {
-        errorMessage.value =
-          error instanceof Error ? error.message : 'Не удалось загрузить рецепты.'
-      } finally {
-        isLoading.value = false
-        loadPromise = null
-      }
-    })()
 
-    return loadPromise
+    try {
+      const publicRecipes = await recipeService.getRecipes()
+      recipes.value = [...publicRecipes, ...recipeService.getUserRecipes()]
+      isLoaded.value = true
+    } catch (error) {
+      errorMessage.value =
+        error instanceof Error ? error.message : 'Не вдалося завантажити рецепти.'
+    } finally {
+      isLoading.value = false
+    }
   }
 
   function addUserRecipe(newRecipe: NewRecipe): Recipe {
     if (recipes.value.some((recipe) => recipe.slug === newRecipe.slug)) {
-      throw new Error('Рецепт с таким slug уже существует.')
+      throw new Error('Рецепт із таким URL-ідентифікатором уже існує.')
     }
 
     const recipe = recipeService.createUserRecipe(newRecipe)

@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useRecipeStore } from '@/stores/recipe.store'
 import type { NewRecipe, RecipeDifficulty, RecipeIngredient } from '@/types/recipe'
 
 const router = useRouter()
 const recipeStore = useRecipeStore()
-const categories = ['Завтрак', 'Основное блюдо', 'Суп', 'Салат', 'Десерт', 'Закуска', 'Другое']
+const categories = ['Сніданок', 'Основна страва', 'Суп', 'Салат', 'Десерт', 'Закуска', 'Інше']
 const title = ref('')
 const slug = ref('')
 const category = ref(categories[0])
@@ -54,22 +54,22 @@ function createRecipe(): void {
     .filter(Boolean)
 
   if (!title.value.trim() || !slug.value.trim() || !description.value.trim()) {
-    errorMessage.value = 'Заполните название, slug и краткое описание.'
+    errorMessage.value = 'Заповніть назву, URL-ідентифікатор і короткий опис.'
     return
   }
 
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug.value.trim())) {
-    errorMessage.value = 'Slug может содержать строчные латинские буквы, цифры и дефисы.'
+    errorMessage.value = 'URL-ідентифікатор може містити малі латинські літери, цифри та дефіси.'
     return
   }
 
   if (!recipeIngredients.length || !steps.length) {
-    errorMessage.value = 'Добавьте хотя бы один ингредиент и один шаг приготовления.'
+    errorMessage.value = 'Додайте щонайменше один інгредієнт і один крок приготування.'
     return
   }
 
   if (cookingTime.value < 1 || servings.value < 1) {
-    errorMessage.value = 'Время приготовления и число порций должны быть больше нуля.'
+    errorMessage.value = 'Час приготування та кількість порцій мають бути більшими за нуль.'
     return
   }
 
@@ -93,78 +93,75 @@ function createRecipe(): void {
     void router.push(`/recipes/${recipe.slug}`)
   } catch (error) {
     errorMessage.value =
-      error instanceof Error ? error.message : 'Не удалось сохранить рецепт.'
+      error instanceof Error ? error.message : 'Не вдалося зберегти рецепт.'
   } finally {
     isSubmitting.value = false
   }
 }
 
-onMounted(() => {
-  void recipeStore.loadRecipes()
-})
 </script>
 
 <template>
   <form class="rounded-3xl border border-base-300/70 bg-base-100 p-5 shadow-sm sm:p-8" @submit.prevent="createRecipe">
     <div class="mb-7">
-      <h2 class="text-2xl font-bold">Новый рецепт</h2>
-      <p class="mt-1 text-sm text-base-content/60">Расскажите, как приготовить ваше любимое блюдо.</p>
+      <h2 class="text-2xl font-bold">Новий рецепт</h2>
+      <p class="mt-1 text-sm text-base-content/60">Розкажіть, як приготувати вашу улюблену страву.</p>
     </div>
 
     <div v-if="errorMessage" class="alert alert-error mb-6" role="alert">{{ errorMessage }}</div>
 
     <div class="grid gap-5 sm:grid-cols-2">
       <label class="form-control">
-        <span class="label-text mb-2 font-semibold">Название</span>
+        <span class="label-text mb-2 font-semibold">Назва</span>
         <input v-model="title" class="input input-bordered" maxlength="100" required />
       </label>
       <label class="form-control">
-        <span class="label-text mb-2 font-semibold">Slug</span>
+        <span class="label-text mb-2 font-semibold">URL-ідентифікатор</span>
         <input
           v-model="slug"
           class="input input-bordered"
           maxlength="100"
-          placeholder="my-family-pie"
+          placeholder="mij-simeinyi-pirih"
           required
         />
-        <span class="label-text-alt mt-1 text-base-content/50">Только латиница, цифры и дефисы</span>
+        <span class="label-text-alt mt-1 text-base-content/50">Латиниця, цифри та дефіси</span>
       </label>
       <label class="form-control">
-        <span class="label-text mb-2 font-semibold">Категория</span>
+        <span class="label-text mb-2 font-semibold">Категорія</span>
         <select v-model="category" class="select select-bordered">
           <option v-for="item in categories" :key="item" :value="item">{{ item }}</option>
         </select>
       </label>
       <label class="form-control">
-        <span class="label-text mb-2 font-semibold">Сложность</span>
+        <span class="label-text mb-2 font-semibold">Складність</span>
         <select v-model="difficulty" class="select select-bordered">
           <option>Легко</option>
-          <option>Средне</option>
-          <option>Сложно</option>
+          <option>Середньо</option>
+          <option>Складно</option>
         </select>
       </label>
       <label class="form-control">
-        <span class="label-text mb-2 font-semibold">Время приготовления, минут</span>
+        <span class="label-text mb-2 font-semibold">Час приготування, хвилин</span>
         <input v-model.number="cookingTime" class="input input-bordered" type="number" min="1" required />
       </label>
       <label class="form-control">
-        <span class="label-text mb-2 font-semibold">Количество порций</span>
+        <span class="label-text mb-2 font-semibold">Кількість порцій</span>
         <input v-model.number="servings" class="input input-bordered" type="number" min="1" required />
       </label>
       <label class="form-control sm:col-span-2">
-        <span class="label-text mb-2 font-semibold">Краткая аннотация</span>
+        <span class="label-text mb-2 font-semibold">Короткий опис</span>
         <textarea v-model="description" class="textarea textarea-bordered min-h-24" maxlength="400" required />
       </label>
       <label class="form-control sm:col-span-2">
-        <span class="label-text mb-2 font-semibold">Ссылка на фотографию (необязательно)</span>
+        <span class="label-text mb-2 font-semibold">Посилання на фото (необов'язково)</span>
         <input v-model="image" class="input input-bordered" type="url" placeholder="https://..." />
       </label>
     </div>
 
     <section class="mt-8">
       <div class="mb-3 flex items-center justify-between gap-3">
-        <h3 class="text-xl font-bold">Ингредиенты</h3>
-        <button class="btn btn-outline btn-sm" type="button" @click="addIngredient">＋ Добавить</button>
+        <h3 class="text-xl font-bold">Інгредієнти</h3>
+        <button class="btn btn-outline btn-sm" type="button" @click="addIngredient">＋ Додати</button>
       </div>
       <div
         v-for="(ingredient, index) in ingredients"
@@ -174,28 +171,28 @@ onMounted(() => {
         <input
           v-model="ingredient.name"
           class="input input-bordered"
-          aria-label="Название ингредиента"
-          placeholder="Название ингредиента"
+          aria-label="Назва інгредієнта"
+          placeholder="Назва інгредієнта"
         />
         <input
           v-model.number="ingredient.amount"
           class="input input-bordered"
-          aria-label="Количество"
+          aria-label="Кількість"
           type="number"
           min="0"
           step="any"
-          placeholder="Количество"
+          placeholder="Кількість"
         />
         <input
           v-model="ingredient.unit"
           class="input input-bordered"
-          aria-label="Единица измерения"
+          aria-label="Одиниця виміру"
           placeholder="г, мл, шт."
         />
         <button
           class="btn btn-ghost btn-square text-error"
           type="button"
-          aria-label="Удалить ингредиент"
+          aria-label="Видалити інгредієнт"
           :disabled="ingredients.length === 1"
           @click="removeIngredient(index)"
         >
@@ -205,19 +202,19 @@ onMounted(() => {
     </section>
 
     <label class="form-control mt-8">
-      <span class="label-text mb-2 text-xl font-bold">Шаги приготовления</span>
+      <span class="label-text mb-2 text-xl font-bold">Кроки приготування</span>
       <textarea
         v-model="stepsText"
         class="textarea textarea-bordered min-h-40 leading-7"
-        placeholder="Каждый шаг — с новой строки"
+        placeholder="Кожен крок — з нового рядка"
         required
       />
     </label>
 
     <div class="mt-8 flex flex-wrap justify-end gap-3">
-      <RouterLink to="/kitchen" class="btn btn-ghost">Отмена</RouterLink>
+      <RouterLink to="/kitchen" class="btn btn-ghost">Скасувати</RouterLink>
       <button class="btn btn-primary" type="submit" :disabled="isSubmitting">
-        {{ isSubmitting ? 'Сохраняем…' : 'Сохранить рецепт' }}
+        {{ isSubmitting ? 'Зберігаємо…' : 'Зберегти рецепт' }}
       </button>
     </div>
   </form>

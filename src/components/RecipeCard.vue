@@ -27,8 +27,8 @@ defineProps<{
       <h2 class="card-title text-xl leading-snug">{{ recipe.title }}</h2>
       <p class="line-clamp-2 text-sm leading-6 text-base-content/65">{{ recipe.description }}</p>
       <div class="mt-1 flex items-center justify-between text-sm text-base-content/60">
-        <span>◷ {{ recipe.cookingTime }} минут</span>
-        <span>На {{ recipe.servings }} порции</span>
+        <span>◷ {{ recipe.cookingTime }} хв</span>
+        <span>{{ recipe.servings }} порц.</span>
       </div>
     </div>
   </RouterLink>

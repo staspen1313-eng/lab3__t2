@@ -10,23 +10,23 @@ const authStore = useAuthStore()
       <div class="flex-1">
         <RouterLink to="/" class="flex items-center gap-2 text-xl font-black tracking-tight text-primary">
           <span class="text-2xl" aria-hidden="true">✿</span>
-          <span>тёплая кухня</span>
+          <span>тепла кухня</span>
         </RouterLink>
       </div>
-      <nav class="flex items-center gap-2 sm:gap-4" aria-label="Основная навигация">
-        <RouterLink to="/" class="btn btn-ghost btn-sm">Рецепты</RouterLink>
+      <nav class="flex items-center gap-2 sm:gap-4" aria-label="Головна навігація">
+        <RouterLink to="/" class="btn btn-ghost btn-sm">Рецепти</RouterLink>
         <RouterLink v-if="authStore.isAuthenticated" to="/kitchen" class="btn btn-ghost btn-sm">
           Моя кухня
         </RouterLink>
         <RouterLink v-if="!authStore.isAuthenticated" to="/login" class="btn btn-primary btn-sm">
-          Войти
+          Увійти
         </RouterLink>
         <div v-else class="flex items-center gap-2">
           <span class="hidden text-sm text-base-content/70 sm:inline">
-            Привет, {{ authStore.userName }}
+            Вітаємо, {{ authStore.userName }}
           </span>
           <button class="btn btn-outline btn-sm" type="button" @click="authStore.signOut">
-            Выйти
+            Вийти
           </button>
         </div>
       </nav>

@@ -1,4 +1,4 @@
-export type RecipeDifficulty = 'Легко' | 'Средне' | 'Сложно'
+export type RecipeDifficulty = 'Легко' | 'Середньо' | 'Складно'
 
 export interface RecipeIngredient {
   name: string

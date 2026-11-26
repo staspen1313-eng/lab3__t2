@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
-/// <reference types="unplugin-vue-router/client" />
 
 import 'vue-router'
+export {}
 
 declare module 'vue-router' {
   interface RouteMeta {

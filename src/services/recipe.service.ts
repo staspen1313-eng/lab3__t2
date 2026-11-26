@@ -12,52 +12,23 @@ const apiClient = axios.create({
 const userRecipesKey = 'recipe-platform:user-recipes'
 
 function isRecipe(value: unknown): value is Recipe {
-  if (typeof value !== 'object' || value === null) {
-    return false
-  }
+  if (typeof value !== 'object' || value === null) return false
 
-  const recipe = value as Record<string, unknown>
+  const recipe = value as Partial<Recipe>
 
   return (
     typeof recipe.id === 'string' &&
     typeof recipe.slug === 'string' &&
     typeof recipe.title === 'string' &&
-    typeof recipe.category === 'string' &&
-    (recipe.difficulty === 'Легко' ||
-      recipe.difficulty === 'Средне' ||
-      recipe.difficulty === 'Сложно') &&
-    typeof recipe.cookingTime === 'number' &&
-    typeof recipe.servings === 'number' &&
-    typeof recipe.description === 'string' &&
-    typeof recipe.image === 'string' &&
     Array.isArray(recipe.ingredients) &&
-    recipe.ingredients.every((ingredient: unknown) => {
-      if (typeof ingredient !== 'object' || ingredient === null) {
-        return false
-      }
-
-      const item = ingredient as Record<string, unknown>
-
-      return (
-        typeof item.name === 'string' &&
-        (item.amount === null ||
-          (typeof item.amount === 'number' && Number.isFinite(item.amount))) &&
-        typeof item.unit === 'string'
-      )
-    }) &&
     Array.isArray(recipe.steps) &&
-    recipe.steps.every((step: unknown) => typeof step === 'string') &&
-    typeof recipe.createdByUser === 'boolean'
+    recipe.createdByUser === true
   )
 }
 
 export const recipeService = {
   async getRecipes(): Promise<Recipe[]> {
-    const { data } = await apiClient.get<unknown>('recipes.json')
-
-    if (!Array.isArray(data) || !data.every(isRecipe)) {
-      throw new Error('В библиотеке рецептов обнаружены данные неверного формата.')
-    }
+    const { data } = await apiClient.get<Recipe[]>('recipes.json')
 
     return data
   },
@@ -72,18 +43,14 @@ export const recipeService = {
     try {
       const recipes: unknown = JSON.parse(storedRecipes)
 
-      if (
-        !Array.isArray(recipes) ||
-        !recipes.every(isRecipe) ||
-        !recipes.every((recipe: Recipe) => recipe.createdByUser)
-      ) {
-        throw new Error('Сохранённые рецепты имеют неверный формат.')
+      if (!Array.isArray(recipes) || !recipes.every(isRecipe)) {
+        throw new Error('Збережені рецепти мають неправильний формат.')
       }
 
       return recipes
     } catch (error) {
       if (error instanceof SyntaxError) {
-        throw new Error('Не удалось прочитать сохранённые рецепты.')
+        throw new Error('Не вдалося прочитати збережені рецепти.')
       }
 
       throw error
